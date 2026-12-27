@@ -1,12 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { uiSlice } from "./ui/uiSlice";
 import { CalendarSlice } from "./calendar/calendarSlice";
+import { authSlice } from "./auth/authSlice";
 
 
 export const store = configureStore({
     reducer: {
-        calendar: CalendarSlice.reducer,
         ui: uiSlice.reducer,
+        auth: authSlice.reducer,
+        calendar: CalendarSlice.reducer,
     },
     middleware: (getDefaultMiddleware) => {
         return getDefaultMiddleware({

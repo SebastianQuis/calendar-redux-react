@@ -1,14 +1,18 @@
+import { useAuthStore } from "../../auth/hooks/useAuthStore"
 
 export default function Navbar() {
+
+    const { startLogout, user } = useAuthStore()
+
+    console.log("user: ", user);
+
     return (
         <div>
-
-
 
             <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div className="container">
                     <a className="navbar-brand fw-bold" href="#">
-                        MyApp
+                        {user.name}
                     </a>
 
                     <button
@@ -53,9 +57,11 @@ export default function Navbar() {
 
 
                         <div className="d-flex ms-lg-3">
-                            <a href="#" className="btn btn-danger">
+                            <button
+                                onClick={startLogout}
+                                href="#" className="btn btn-danger">
                                 Salir
-                            </a>
+                            </button>
                         </div>
 
                     </div>
