@@ -4,14 +4,13 @@ export default function Navbar() {
 
     const { startLogout, user } = useAuthStore()
 
-    console.log("user: ", user);
 
     return (
         <div>
 
             <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
                 <div className="container">
-                    <a className="navbar-brand fw-bold" href="#">
+                    <a className="navbar-brand fw-bold text-capitalize" href="#">
                         {user.name}
                     </a>
 

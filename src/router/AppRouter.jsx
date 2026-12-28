@@ -12,7 +12,7 @@ export const AppRouter = () => {
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(() => {
-        console.log("checkAuthToken")
+        // console.log("checkAuthToken")
         checkAuthToken();
     }, []);
 

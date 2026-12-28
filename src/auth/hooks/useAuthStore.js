@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import calendarApi from "../../api/calendarApi";
 import { clearErrorMessage, onChecking, onLogin, onLogout } from "../../store/auth/authSlice";
+import { clearState } from "../../store/calendar/calendarSlice";
 
 
 export const useAuthStore = () => {
@@ -49,11 +50,11 @@ export const useAuthStore = () => {
 
     const checkAuthToken = async () => {
         const token = localStorage.getItem('token');
-        if (!token) return dispatch(onLogout('Sesion expirada'));
+        if (!token) return dispatch(onLogout());
 
         try {
 
-            console.log("token:::: ", token);
+            // console.log("token:::: ", token);
             const { data } = await calendarApi.get('/auth/renew');
 
             localStorage.setItem('token', data.token);
@@ -67,8 +68,8 @@ export const useAuthStore = () => {
     }
 
     const startLogout = () => {
-        console.log("startLogout");
         localStorage.removeItem('token');
+        dispatch(clearState());
         dispatch(onLogout());
     }
 

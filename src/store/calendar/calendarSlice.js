@@ -1,25 +1,26 @@
 import { createSlice } from '@reduxjs/toolkit';
-import { addHours } from 'date-fns';
+// import { addHours } from 'date-fns';
 
 
-const tempEvent = {
-    id: new Date().getTime(),
-    title: 'Cumple de xdd',
-    notes: 'traer tortita',
-    start: new Date(),
-    end: addHours(new Date(), 2),
-    bgColor: '#fafafa',
-    user: {
-        _id: '123',
-        name: 'Fernando'
-    }
-}
+// const tempEvent = {
+//     id: new Date().getTime(),
+//     title: 'Cumple de xdd',
+//     notes: 'traer tortita',
+//     start: new Date(),
+//     end: addHours(new Date(), 2),
+//     bgColor: '#fafafa',
+//     user: {
+//         _id: '123',
+//         name: 'Fernando'
+//     }
+// }
 
 
 export const CalendarSlice = createSlice({
     name: 'calendar',
     initialState: {
-        events: [tempEvent],
+        isLoading: true,
+        events: [],
         activeEvent: null,
     },
     reducers: {
@@ -42,10 +43,19 @@ export const CalendarSlice = createSlice({
         onDeleteEvent: (state) => {
             state.events = state.events.filter(event => event.id !== state.activeEvent.id);
             state.activeEvent = null; // limpiando el evento seleccionado
+        },
+        onLoadEvents: (state, action) => {
+            state.isLoading = false;
+            state.events = action.payload;
+        },
+        clearState: (state) => {
+            state.isLoading = true;
+            state.events = [];
+            state.activeEvent = null;
         }
     }
 });
 
 
 // Action creators are generated for each case reducer function
-export const { onSetActiveEvent, onAddNewEvent, onUpdateEvent, onDeleteEvent } = CalendarSlice.actions;
+export const { onSetActiveEvent, onAddNewEvent, onUpdateEvent, onDeleteEvent, onLoadEvents, clearState } = CalendarSlice.actions;

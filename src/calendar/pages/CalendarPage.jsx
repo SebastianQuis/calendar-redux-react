@@ -1,16 +1,16 @@
 import { Calendar, } from 'react-big-calendar'
-
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import { localizer } from "../../helpers/calendarLocalizer";
 import { getMessagesEs } from "../../helpers/getMessages";
 import CalendarEvent from '../components/CalendarEvent';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalendarModal from "../components/CalendarModal";
 import Navbar from '../components/Navbar';
 import { useUiStore } from '../hooks/useUiStore';
 import { useCalendarStore } from '../hooks/useCalendarStore';
 import { FloatButtonNewEvent } from '../components/FloatButtonNewEvent';
 import { FloatButtonDeleteEvent } from '../components/FloatButtonDeleteEvent';
+import { useAuthStore } from '../../auth/hooks/useAuthStore';
 
 
 
@@ -22,7 +22,8 @@ export default function CalendarPage() {
     const [date, setDate] = useState(new Date());
 
     const { openDateModal } = useUiStore();
-    const { events, setActiveEvent, hasSelectEvent } = useCalendarStore();
+    const { user } = useAuthStore();
+    const { events, setActiveEvent, hasSelectEvent, startGetEvents } = useCalendarStore();
 
     const onChangeView = (event) => {
         setView(event.toString());
@@ -42,9 +43,13 @@ export default function CalendarPage() {
     };
 
 
-    const eventStyleGetter = () => {
+    const eventStyleGetter = (event) => {
+
+        const myOwnEvents = event.user._id === user.uid
+
+
         const style = {
-            backgroundColor: hasSelectEvent ? '#4d80d7ff' : '#347CF7',
+            backgroundColor: myOwnEvents ? '#4d80d7ff' : '#5d5e60ff',
             borderRadius: '0px',
             opacity: 0.8,
             color: 'white',
@@ -55,6 +60,12 @@ export default function CalendarPage() {
             style
         }
     }
+
+
+    useEffect(() => {
+        startGetEvents();
+    }, [])
+
 
     return (
         <div>
